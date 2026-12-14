@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>StudySpace | AI Learning Workspace</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+    <style>
+        :root {
+            --sidebar-width: 248px;
+            --layout-ink: #172033;
+            --layout-muted: #778198;
+            --layout-line: #e8ecf3;
+            --layout-accent: #5b63e8;
+        }
+        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+        .app-shell {
+            width: min(1560px, calc(100% - 40px));
+            margin: 28px auto 56px;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+            gap: 26px;
+            align-items: start;
+        }
+        .app-sidebar {
+            position: sticky; top: 22px;
+            min-height: calc(100vh - 44px);
+            max-height: calc(100vh - 44px);
+            overflow-y: auto; display: flex; flex-direction: column;
+            padding: 22px 14px 16px;
+            border: 1px solid var(--layout-line); border-radius: 20px;
+            background: #fff; box-shadow: 0 12px 34px rgba(24, 35, 62, .06);
+        }
+        .sidebar-brand {
+            display: flex; align-items: center; gap: 11px;
+            padding: 2px 8px 22px; border-bottom: 1px solid var(--layout-line);
+        }
+        .sidebar-brand-mark {
+            width: 42px; height: 42px; flex: 0 0 42px;
+            display: grid; place-items: center; border-radius: 13px;
+            color: #fff; font-size: 23px; font-weight: 700;
+            background: linear-gradient(135deg, #6872f5, #8b5cf6);
+            box-shadow: 0 7px 16px rgba(91, 99, 232, .22);
+        }
+        .sidebar-brand strong { display: block; color: var(--layout-ink); font-size: 15px; letter-spacing: -.3px; }
+        .sidebar-brand span { display: block; margin-top: 3px; color: var(--layout-muted); font-size: 11px; }
+        .sidebar-nav { display: flex; flex-direction: column; gap: 5px; padding-top: 18px; }
+        .sidebar-label {
+            margin: 16px 10px 7px; color: #9aa3b5;
+            font-size: 10px; font-weight: 800; letter-spacing: 1.15px;
+        }
+        .sidebar-nav a {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 11px; border-radius: 10px;
+            color: #59647a; text-decoration: none;
+            font-size: 13px; font-weight: 600;
+            transition: background .18s ease, color .18s ease, transform .18s ease;
+        }
+        .sidebar-nav a span { width: 20px; text-align: center; color: #8993aa; font-size: 17px; }
+        .sidebar-nav a:hover {
+            color: var(--layout-accent); background: #f0f1ff;
+            transform: translateX(2px);
+        }
+        .sidebar-nav a:hover span { color: var(--layout-accent); }
+        .sidebar-footer {
+            display: flex; align-items: center; gap: 8px;
+            margin-top: auto; padding: 18px 8px 2px;
+            color: #929bad; font-size: 10px; line-height: 1.5;
+            border-top: 1px solid var(--layout-line);
+        }
+        .sidebar-footer-dot {
+            width: 7px; height: 7px; flex: 0 0 7px;
+            border-radius: 50%; background: #22c58b;
+            box-shadow: 0 0 0 4px #e8faf3;
+        }
+        .main-content { min-width: 0; }
+        .main-content > section, .main-content > .level-up-notification { scroll-margin-top: 22px; }
+        .main-content > section { margin-bottom: 22px; }
+        .main-content .dashboard-section { margin-bottom: 22px; }
+        @media (max-width: 1050px) {
+            :root { --sidebar-width: 215px; }
+            .app-shell { gap: 18px; width: min(100% - 28px, 1560px); }
+        }
+        @media (max-width: 760px) {
+            .app-shell { display: block; width: calc(100% - 24px); margin: 14px auto 32px; }
+            .app-sidebar {
+                position: relative; top: auto; min-height: 0; max-height: none;
+                margin-bottom: 18px; padding: 14px;
+            }
+            .sidebar-brand { padding-bottom: 12px; }
+            .sidebar-nav {
+                display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px; padding-top: 10px;
+            }
+            .sidebar-label { grid-column: 1 / -1; margin: 12px 5px 4px; }
+            .sidebar-nav a { padding: 9px 7px; font-size: 12px; gap: 7px; }
+            .sidebar-footer { margin-top: 12px; padding-top: 12px; }
+        }
+        @media (max-width: 420px) {
+            .sidebar-nav { grid-template-columns: 1fr 1fr; }
+            .sidebar-nav a { font-size: 11px; }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header class="app-header">
+
+    <div class="header-content">
+
+        <div>
+            <h1>✦ StudySpace</h1>
+
+<p>
+    Your personal AI-powered learning workspace
+</p>
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+    <div class="app-shell">
+        
+<aside class="app-sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-mark">✦</div>
+        <div>
+            <strong>StudySpace</strong>
+            <span>AI learning workspace</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <span class="sidebar-label">OVERVIEW</span>
+        <a href="#dashboardSection"><span>▦</span> Dashboard</a>
+        <a href="#profileSection"><span>♙</span> My Profile</a>
+        <a href="#accountSettingsSection"><span>⚙</span> Account Settings</a>
+        <a href="#achievementsSection"><span>✧</span> Achievements</a>
+
+        <span class="sidebar-label">STUDY TOOLS</span>
+        <a href="#studyTimerSection"><span>◷</span> Focus Timer</a>
+        <a href="#plannerSection"><span>▤</span> Study Planner</a>
+        <a href="#tasksSection"><span>☑</span> My Tasks</a>
+        <a href="#materialSection"><span>▧</span> Study Material</a>
+        <a href="#materialQuizSection"><span>◇</span> Material Quiz</a>
+        <a href="#flashcardsSection"><span>▣</span> Flashcards</a>
+        <a href="#askAISection"><span>✦</span> Ask AI</a>
+        <a href="#studyChatSection"><span>☷</span> Study Chat</a>
+
+        <span class="sidebar-label">PERFORMANCE</span>
+        <a href="#studyActivitySection"><span>▦</span> Study Activity</a>
+        <a href="#studyAnalyticsSection"><span>⌁</span> Analytics</a>
+        <a href="#leaderboardSection"><span>♛</span> Leaderboard</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="sidebar-footer-dot"></span>
+        <span>Your progress is saved automatically</span>
+    </div>
+</aside>
+
+        <div class="main-content">
+
+
+
+    <!-- =====================================================
+         PROFILE SETUP
+    ====================================================== -->
+
+    <section
+        id="profileSetupSection"
+        class="card profile-setup-section"
+        style="display: none;"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>👤 Create Your Study Profile</h2>
+
+                <p>
+                    Create a username to start tracking your
+                    study progress and leaderboard position.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-setup-form">
+
+            <input
+                type="text"
+                id="profileUsername"
+                placeholder="Enter your username"
+                maxlength="30"
+            >
+
+            <button
+                type="button"
+                onclick="createStudyProfile()"
+            >
+                🚀 Create Profile
+            </button>
+
+        </div>
+
+
+        <p
+            id="profileSetupMessage"
+            class="form-message"
+        ></p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    
+<section id="dashboardSection" class="dashboard-section">
+
+<div class="welcome-banner">
+    <div class="welcome-content">
+        <span class="welcome-label">YOUR LEARNING JOURNEY</span>
+        <h2 id="welcomeGreeting">Welcome back, Student! 👋</h2>
+        <p>Every study session brings you one step closer to your goals. Keep going!</p>
+    </div>
+
+    <div class="welcome-decoration">🎓</div>
+</div>
+
+
+    <div class="section-header">
+        <div>
+            <h2>📊 Dashboard</h2>
+            <p>Track your overall study progress.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">❓</div>
+            <div class="dashboard-card-content">
+                <span>Questions Asked</span>
+                <strong id="questionsAsked">0</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">🎯</div>
+            <div class="dashboard-card-content">
+                <span>Quizzes Completed</span>
+                <strong id="quizzesCompleted">0</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📝</div>
+            <div class="dashboard-card-content">
+                <span>Notes Summarized</span>
+                <strong id="notesSummarized">0</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">🔥</div>
+            <div class="dashboard-card-content">
+                <span>Study Streak</span>
+                <strong id="studyStreak">0</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">✅</div>
+            <div class="dashboard-card-content">
+                <span>Completed Tasks</span>
+                <strong id="tasksCompleted">0</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📚</div>
+            <div class="dashboard-card-content">
+                <span>Total Tasks</span>
+                <strong id="totalTasks">0</strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- =====================================================
+         TODAY'S TASKS
+    ====================================================== -->
+
+    <section id="todayTasksSection" class="card today-tasks-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📅 Today's Study Tasks</h2>
+
+                <p>
+                    Complete today's tasks to keep your
+                    study momentum going.
+                </p>
+
+            </div>
+
+            <div id="todayTaskProgress">
+                0%
+            </div>
+
+        </div>
+
+
+        <div
+            id="todayTasks"
+            class="today-tasks"
+        >
+
+            <div class="empty-state">
+                No tasks for today.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         OVERALL PROGRESS
+    ====================================================== -->
+
+    <section id="overallProgressSection" class="card overall-progress-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📈 Overall Study Progress</h2>
+
+            </div>
+
+            <strong id="overallProgressPercentage">
+                0%
+            </strong>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                id="overallProgressFill"
+                class="progress-fill"
+                style="width: 0%;"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         DAILY GOAL
+    ====================================================== -->
+
+    <section id="dailyGoalSection" class="card daily-goal-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>🎯 Daily Study Goal</h2>
+
+                <p>
+                    Your daily study target.
+                </p>
+
+            </div>
+
+            <strong id="dailyGoalPercentage">
+                0%
+            </strong>
+
+        </div>
+
+
+        <div class="daily-goal-content">
+
+            <div class="daily-goal-stat">
+
+                <span>
+                    Today's Minutes
+                </span>
+
+                <strong id="dailyGoalMinutes">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="daily-goal-stat">
+
+                <span>
+                    Goal
+                </span>
+
+                <strong id="dailyGoalTarget">
+                    60
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                id="dailyGoalFill"
+                class="progress-fill"
+                style="width: 0%;"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         XP / LEVEL
+    ====================================================== -->
+
+    <section id="xpSection" class="card xp-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>⭐ Study XP & Level</h2>
+
+                <p id="studyTitle">
+                    🌱 Beginner
+                </p>
+
+            </div>
+
+            <div>
+
+                <strong id="currentLevel">
+                    Level 1
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="xp-main">
+
+            <div class="xp-number">
+
+                <span>Total XP</span>
+
+                <strong id="totalXP">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="xp-level-info">
+
+                <span id="xpProgressText">
+                    0 / 100 XP
+                </span>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="xpProgressFill"
+                        class="progress-fill"
+                        style="width: 0%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         LEVEL UP NOTIFICATION
+    ====================================================== -->
+
+    <div
+        id="levelUpNotification"
+        class="level-up-notification"
+    >
+
+        <div class="level-up-icon">
+            🎉
+        </div>
+
+        <div class="level-up-content">
+
+            <h3>
+                Level Up!
+            </h3>
+
+            <p id="levelUpMessage">
+                Congratulations! You reached a new level.
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="level-up-close"
+            onclick="closeLevelUpNotification()"
+        >
+            ✕
+        </button>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         STUDY PROFILE
+    ====================================================== -->
+
+<section id="profileSection" class="card study-profile-section">
+
+    <div class="section-header">
+        <div>
+            <h2>👤 My Study Profile</h2>
+            <p>Your learning identity, achievements and study statistics.</p>
+        </div>
+
+        <button
+            type="button"
+            onclick="showEditProfile()"
+            class="edit-profile-button"
+        >
+            ✏️ Edit Profile
+        </button>
+    </div>
+
+    <!-- PROFILE IDENTITY -->
+
+    <div class="profile-hero">
+
+        <div class="profile-title-display">
+
+            <div class="profile-avatar">
+                👨‍🎓
+            </div>
+
+            <div class="profile-identity-details">
+                <span class="profile-member-label">STUDYSPACE MEMBER</span>
+
+                <h3 id="profileUsernameDisplay">Student</h3>
+
+                <p id="profileTitle">🌱 Beginner</p>
+            </div>
+
+        </div>
+
+        <div class="profile-level-badge">
+            <span>LEVEL</span>
+            <strong id="profileLevel">1</strong>
+        </div>
+
+    </div>
+
+    <!-- PROFILE EDIT -->
+
+    <div
+        id="profileEditSection"
+        class="profile-edit-section"
+        style="display: none;"
+    >
+
+        <div class="profile-edit-form">
+
+            <label for="editProfileUsername">Update username</label>
+
+            <input
+                type="text"
+                id="editProfileUsername"
+                maxlength="30"
+                placeholder="Enter username"
+            >
+
+            <div class="profile-edit-buttons">
+
+                <button
+                    type="button"
+                    onclick="saveProfileChanges()"
+                >
+                    💾 Save Changes
+                </button>
+
+                <button
+                    type="button"
+                    onclick="cancelEditProfile()"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="profileEditMessage" class="form-message"></p>
+
+    </div>
+
+    <!-- PROFILE STATISTICS -->
+
+    <div class="profile-stats-heading">
+        <h3>Your Learning Statistics</h3>
+        <p>A snapshot of your progress so far.</p>
+    </div>
+
+    <div class="profile-stats-grid">
+
+        <div class="profile-stat">
+            <span>⭐ Experience Points</span>
+            <strong id="profileXP">0</strong>
+        </div>
+
+        <div class="profile-stat">
+            <span>🔥 Study Streak</span>
+            <strong id="profileStreak">0</strong>
+        </div>
+
+        <div class="profile-stat">
+            <span>⏱️ Study Minutes</span>
+            <strong id="profileMinutes">0</strong>
+        </div>
+
+        <div class="profile-stat">
+            <span>📖 Study Sessions</span>
+            <strong id="profileSessions">0</strong>
+        </div>
+
+        <div class="profile-stat">
+            <span>✅ Completed Tasks</span>
+            <strong id="profileCompletedTasks">0</strong>
+        </div>
+
+        <div class="profile-stat">
+            <span>🏆 Achievements</span>
+            <strong id="profileAchievements">0</strong>
+        </div>
+
+        <div class="profile-stat">
+            <span>📅 Active Days</span>
+            <strong id="profileActiveDays">0</strong>
+        </div>
+
+    </div>
+
+    <!-- XP PROGRESS -->
+
+    <div class="profile-xp-section">
+
+        <div class="profile-xp-header">
+            <div>
+                <h3>Level Progress</h3>
+                <span>Keep learning to reach your next level.</span>
+            </div>
+
+            <strong id="profileXPText">0 XP</strong>
+        </div>
+
+        <div class="progress-bar">
+            <div
+                id="profileXPFill"
+                class="progress-fill"
+                style="width: 0%;"
+            ></div>
+        </div>
+
+    </div>
+
+    <div id="profileSummary" class="profile-summary">
+        Start studying to build your profile.
+    </div>
+
+</section>
+
+
+
+
+    <!-- =====================================================
+         ACHIEVEMENTS
+    ====================================================== -->
+
+    
+<section id="achievementsSection" class="card achievements-section">
+
+    <div class="section-header">
+        <div>
+            <h2>🏆 Study Achievements</h2>
+            <p>Celebrate your progress and unlock rewards as you study.</p>
+        </div>
+    </div>
+
+    <div class="achievements-intro">
+        <div>
+            <span class="achievements-eyebrow">YOUR MILESTONES</span>
+            <h3>Every achievement starts with one study session.</h3>
+            <p>Stay consistent, complete challenges and collect your badges.</p>
+        </div>
+        <div class="achievements-intro-icon">🏆</div>
+    </div>
+
+    <div class="achievements-section-heading">
+        <h3>Available Achievements</h3>
+        <p>Track your progress towards each milestone.</p>
+    </div>
+
+    <div class="achievements-grid">
+
+        <div id="achievement3Day" class="achievement-card locked">
+            <div class="achievement-icon">🔥</div>
+            <div class="achievement-info">
+                <h3>3-Day Streak</h3>
+                <p>Study for 3 consecutive days.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 3</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievement7Day" class="achievement-card locked">
+            <div class="achievement-icon">🔥</div>
+            <div class="achievement-info">
+                <h3>7-Day Streak</h3>
+                <p>Maintain a 7-day study streak.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 7</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievement30Day" class="achievement-card locked">
+            <div class="achievement-icon">👑</div>
+            <div class="achievement-info">
+                <h3>30-Day Streak</h3>
+                <p>Maintain a 30-day study streak.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 30</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievement60Minutes" class="achievement-card locked">
+            <div class="achievement-icon">⏱️</div>
+            <div class="achievement-info">
+                <h3>60 Study Minutes</h3>
+                <p>Complete 60 minutes of study.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 60 min</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievement5Sessions" class="achievement-card locked">
+            <div class="achievement-icon">📚</div>
+            <div class="achievement-info">
+                <h3>5 Study Sessions</h3>
+                <p>Complete 5 study sessions.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 5</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievement10Sessions" class="achievement-card locked">
+            <div class="achievement-icon">🎓</div>
+            <div class="achievement-info">
+                <h3>10 Study Sessions</h3>
+                <p>Complete 10 study sessions.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 10</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievementTasks" class="achievement-card locked">
+            <div class="achievement-icon">✅</div>
+            <div class="achievement-info">
+                <h3>5 Completed Tasks</h3>
+                <p>Complete 5 study tasks.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 5</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievementDailyGoal" class="achievement-card locked">
+            <div class="achievement-icon">🎯</div>
+            <div class="achievement-info">
+                <h3>Daily Goal</h3>
+                <p>Complete your daily study goal.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0%</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+        <div id="achievement100Minutes" class="achievement-card locked">
+            <div class="achievement-icon">💯</div>
+            <div class="achievement-info">
+                <h3>100 Study Minutes</h3>
+                <p>Complete 100 total study minutes.</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar">
+                        <div class="achievement-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="achievement-progress-text">0 / 100 min</span>
+                </div>
+                <span class="achievement-status">🔒 Locked</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- =====================================================
+         WEEKLY GOALS
+    ====================================================== -->
+
+    <section id="weeklyGoalsSection" class="card weekly-goals-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📅 Weekly Study Goals</h2>
+
+                <p>
+                    Stay consistent throughout the week.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="weekly-goals-grid">
+
+            <div class="weekly-goal-card">
+
+                <span>⏱️</span>
+
+                <strong id="weeklyMinutesProgress">
+                    0 / 300 min
+                </strong>
+
+                <p>
+                    Study Minutes
+                </p>
+
+            </div>
+
+
+            <div class="weekly-goal-card">
+
+                <span>📚</span>
+
+                <strong id="weeklySessionsProgress">
+                    0 / 5
+                </strong>
+
+                <p>
+                    Study Sessions
+                </p>
+
+            </div>
+
+
+            <div class="weekly-goal-card">
+
+                <span>✅</span>
+
+                <strong id="weeklyTasksProgress">
+                    0 / 5
+                </strong>
+
+                <p>
+                    Completed Tasks
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         WEEKLY REWARDS
+    ====================================================== -->
+
+    <section id="weeklyRewardsSection" class="card weekly-rewards-section">
+
+        <div class="weekly-rewards-header">
+
+            <div>
+
+                <h2>🎁 Weekly Goal Rewards</h2>
+
+                <p>
+                    Complete weekly goals to earn bonus XP.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="weekly-rewards-grid">
+
+            <div
+                id="weeklyRewardMinutes"
+                class="weekly-reward-card locked"
+            >
+
+                <div class="weekly-reward-icon">
+                    ⏱️
+                </div>
+
+                <h3>
+                    300 Study Minutes
+                </h3>
+
+                <p>
+                    Complete 300 study minutes this week.
+                </p>
+
+                <div class="weekly-reward-xp">
+                    +100 XP
+                </div>
+
+                <span class="weekly-reward-status">
+                    🔒 Locked
+                </span>
+
+            </div>
+
+
+            <div
+                id="weeklyRewardSessions"
+                class="weekly-reward-card locked"
+            >
+
+                <div class="weekly-reward-icon">
+                    📚
+                </div>
+
+                <h3>
+                    5 Study Sessions
+                </h3>
+
+                <p>
+                    Complete 5 study sessions this week.
+                </p>
+
+                <div class="weekly-reward-xp">
+                    +100 XP
+                </div>
+
+                <span class="weekly-reward-status">
+                    🔒 Locked
+                </span>
+
+            </div>
+
+
+            <div
+                id="weeklyRewardTasks"
+                class="weekly-reward-card locked"
+            >
+
+                <div class="weekly-reward-icon">
+                    ✅
+                </div>
+
+                <h3>
+                    5 Completed Tasks
+                </h3>
+
+                <p>
+                    Complete 5 study tasks this week.
+                </p>
+
+                <div class="weekly-reward-xp">
+                    +100 XP
+                </div>
+
+                <span class="weekly-reward-status">
+                    🔒 Locked
+                </span>
+
+            </div>
+
+
+            <div
+                id="weeklyRewardAll"
+                class="weekly-reward-card locked"
+            >
+
+                <div class="weekly-reward-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Weekly Champion
+                </h3>
+
+                <p>
+                    Complete all three weekly goals.
+                </p>
+
+                <div class="weekly-reward-xp">
+                    +250 XP
+                </div>
+
+                <span class="weekly-reward-status">
+                    🔒 Locked
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="weeklyRewardsSummary"
+            class="weekly-rewards-summary"
+        >
+            Complete your weekly goals to earn rewards.
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         XP HISTORY
+    ====================================================== -->
+
+    <!-- XP HISTORY -->
+<section id="xpHistorySection" class="card xp-history-section">
+
+    <div class="section-header">
+        <div>
+            <h2>⭐ XP History</h2>
+            <p>Track how you earned your study XP.</p>
+        </div>
+
+        <div class="xp-history-total">
+            <span>Total Experience</span>
+            <strong id="xpHistoryTotal">0 XP</strong>
+        </div>
+    </div>
+
+    <div class="xp-history-intro">
+        <h3>Every effort earns experience.</h3>
+        <p>Review your learning milestones and see how your XP grows over time.</p>
+    </div>
+
+    <div class="xp-history-list-wrapper">
+        <div class="xp-history-list-heading">
+            <h3>Recent XP Activity</h3>
+            <span>Your earning history</span>
+        </div>
+
+        <div id="xpHistoryList" class="xp-history-list">
+            <div class="xp-history-empty">
+                No XP earned yet. Start studying to earn XP!
+            </div>
+        </div>
+    </div>
+
+</section>
+
+    <!-- =====================================================
+         STUDY TIMER
+    ====================================================== -->
+
+    
+<!-- FOCUS TIMER -->
+<section id="studyTimerSection" class="card study-timer-card">
+
+    <div class="section-header">
+        <div>
+            <h2>⏱️ Focus Timer</h2>
+            <p>Stay focused, take breaks, and make every session count.</p>
+        </div>
+    </div>
+
+    <div class="timer-intro">
+        <h3>Time to focus.</h3>
+        <p>One focused session at a time. You've got this!</p>
+    </div>
+
+    <div class="timer-main-panel">
+
+        <div class="timer-mode-buttons">
+            <button
+                type="button"
+                id="studyTimerMode"
+                onclick="setTimerMode('study')"
+            >
+                📚 Study
+            </button>
+
+            <button
+                type="button"
+                id="breakTimerMode"
+                onclick="setTimerMode('break')"
+            >
+                ☕ Break
+            </button>
+        </div>
+
+        <div class="timer-display">
+            <span id="timerMinutes">25</span>
+            <span>:</span>
+            <span id="timerSeconds">00</span>
+        </div>
+
+        <p id="timerStatus">Ready to study</p>
+
+        <div class="progress-bar">
+            <div
+                id="timerProgressFill"
+                class="progress-fill"
+                style="width: 0%;"
+            ></div>
+        </div>
+
+        <div class="timer-controls">
+
+            <button type="button" onclick="startStudyTimer()">
+                ▶️ Start
+            </button>
+
+            <button type="button" onclick="pauseStudyTimer()">
+                ⏸️ Pause
+            </button>
+
+            <button type="button" onclick="resetStudyTimer()">
+                🔄 Reset
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="timer-test-section">
+        <div>
+            <h3>🧪 Session Tracking Test</h3>
+            <p>Test your session tracking system without waiting for a full timer session.</p>
+        </div>
+
+        <button
+            type="button"
+            class="test-session-button"
+            onclick="testStudySession()"
+        >
+            Test Session
+        </button>
+    </div>
+
+</section>
+
+
+    <!-- =====================================================
+         SESSION STATISTICS
+    ====================================================== -->
+
+    <section id="sessionStatsSection" class="card study-session-stats-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📊 Study Session Statistics</h2>
+
+                <p>
+                    Track your study time and sessions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="session-stats-grid">
+
+            <div class="session-stat-card">
+
+                <div class="session-stat-icon">
+                    📚
+                </div>
+
+                <strong id="totalStudySessions">
+                    0
+                </strong>
+
+                <span>
+                    Total Sessions
+                </span>
+
+            </div>
+
+
+            <div class="session-stat-card">
+
+                <div class="session-stat-icon">
+                    ⏱️
+                </div>
+
+                <strong id="totalStudyMinutes">
+                    0
+                </strong>
+
+                <span>
+                    Total Minutes
+                </span>
+
+            </div>
+
+
+            <div class="session-stat-card">
+
+                <div class="session-stat-icon">
+                    📅
+                </div>
+
+                <strong id="todayStudySessions">
+                    0
+                </strong>
+
+                <span>
+                    Today's Sessions
+                </span>
+
+            </div>
+
+
+            <div class="session-stat-card">
+
+                <div class="session-stat-icon">
+                    ⏰
+                </div>
+
+                <strong id="todayStudyMinutes">
+                    0
+                </strong>
+
+                <span>
+                    Today's Minutes
+                </span>
+
+            </div>
+
+
+            <div class="session-stat-card">
+
+                <div class="session-stat-icon">
+                    📈
+                </div>
+
+                <strong id="weeklyStudySessions">
+                    0
+                </strong>
+
+                <span>
+                    Weekly Sessions
+                </span>
+
+            </div>
+
+
+            <div class="session-stat-card">
+
+                <div class="session-stat-icon">
+                    🗓️
+                </div>
+
+                <strong id="weeklyStudyMinutes">
+                    0
+                </strong>
+
+                <span>
+                    Weekly Minutes
+                </span>
+
+            </div>
+
+
+            <div class="session-stat-card">
+
+                <div class="session-stat-icon">
+                    🔥
+                </div>
+
+                <strong id="sessionStudyStreak">
+                    0
+                </strong>
+
+                <span>
+                    Session Streak
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SESSION HISTORY
+    ====================================================== -->
+
+    <section id="sessionHistorySection" class="card study-session-history-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📚 Study Session History</h2>
+
+                <p>
+                    Your recent study sessions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="studySessionHistory"
+            class="study-session-history"
+        >
+
+            <div class="empty-state">
+                No study sessions yet.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ACTIVITY CALENDAR
+    ====================================================== -->
+
+    
+<!-- STUDY ACTIVITY -->
+<section id="studyActivitySection" class="card study-activity-card">
+
+    <div class="section-header">
+        <div>
+            <h2>🔥 Study Activity</h2>
+            <p>Build consistency and track your daily learning habits.</p>
+        </div>
+
+        <div id="activityCalendarStreak" class="activity-streak-badge">
+            🔥 0 day streak
+        </div>
+    </div>
+
+    <div class="activity-intro">
+        <h3>Consistency creates progress.</h3>
+        <p>Every study session counts. Keep your momentum going!</p>
+    </div>
+
+    <div class="activity-summary">
+
+        <div class="activity-stat">
+            <span class="activity-stat-icon">📅</span>
+            <div>
+                <strong id="weeklyActiveDays">0</strong>
+                <span>Active days this week</span>
+            </div>
+        </div>
+
+        <div id="weeklyActivityText" class="activity-stat activity-message">
+            Keep studying every day!
+        </div>
+
+    </div>
+
+    <div class="activity-calendar-wrapper">
+
+        <div class="activity-calendar-header">
+            <button
+                type="button"
+                class="calendar-nav-button"
+                onclick="previousActivityWeek()"
+            >
+                ◀
+            </button>
+
+            <strong id="activityCalendarRange">This Week</strong>
+
+            <button
+                type="button"
+                class="calendar-nav-button"
+                onclick="nextActivityWeek()"
+            >
+                ▶
+            </button>
+        </div>
+
+        <div id="weeklyActivityDays" class="activity-calendar"></div>
+
+        <div id="activityCalendar" class="activity-calendar"></div>
+
+        <div class="activity-calendar-legend">
+            <span>
+                <span class="activity-dot inactive"></span>
+                No Study
+            </span>
+
+            <span>
+                <span class="activity-dot active"></span>
+                Studied
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- =====================================================
+         WEEKLY REPORT
+    ====================================================== -->
+
+    <section id="weeklyReportSection" class="card weekly-report-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📊 Weekly Study Report</h2>
+
+                <p>
+                    Your study performance this week.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="weekly-report-grid">
+
+            <div class="weekly-report-card">
+
+                <div class="weekly-report-icon">
+                    📚
+                </div>
+
+                <strong id="weeklyReportSessions">
+                    0
+                </strong>
+
+                <span>
+                    Sessions
+                </span>
+
+            </div>
+
+
+            <div class="weekly-report-card">
+
+                <div class="weekly-report-icon">
+                    ⏱️
+                </div>
+
+                <strong id="weeklyReportMinutes">
+                    0
+                </strong>
+
+                <span>
+                    Minutes
+                </span>
+
+            </div>
+
+
+            <div class="weekly-report-card">
+
+                <div class="weekly-report-icon">
+                    ✅
+                </div>
+
+                <strong id="weeklyReportTasks">
+                    0
+                </strong>
+
+                <span>
+                    Tasks
+                </span>
+
+            </div>
+
+
+            <div class="weekly-report-card">
+
+                <div class="weekly-report-icon">
+                    📅
+                </div>
+
+                <strong id="weeklyReportActiveDays">
+                    0
+                </strong>
+
+                <span>
+                    Active Days
+                </span>
+
+            </div>
+
+
+            <div class="weekly-report-card">
+
+                <div class="weekly-report-icon">
+                    🔥
+                </div>
+
+                <strong id="weeklyReportStreak">
+                    0
+                </strong>
+
+                <span>
+                    Streak
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="weeklyReportSummary"
+            class="weekly-report-summary"
+        >
+            Start studying to generate your weekly report.
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         7 DAY CHART
+    ====================================================== -->
+
+    <section id="sevenDayChartSection" class="card seven-day-chart-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📈 7-Day Study Chart</h2>
+
+                <p>
+                    Study minutes over the last 7 days.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="sevenDayChart"
+            class="seven-day-chart"
+        ></div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         STUDY ANALYTICS
+    ====================================================== -->
+
+    <section id="studyAnalyticsSection" class="card study-analytics-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📊 Study Analytics</h2>
+
+                <p>
+                    Detailed overview of your study progress.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+
+                <span>
+                    Questions
+                </span>
+
+                <strong id="analyticsQuestions">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    Quizzes
+                </span>
+
+                <strong id="analyticsQuizzes">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    Notes
+                </span>
+
+                <strong id="analyticsNotes">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    Streak
+                </span>
+
+                <strong id="analyticsStreak">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    Completed Tasks
+                </span>
+
+                <strong id="analyticsCompletedTasks">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    Total Tasks
+                </span>
+
+                <strong id="analyticsTotalTasks">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    Study Plans
+                </span>
+
+                <strong id="analyticsPlans">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    Completion
+                </span>
+
+                <strong id="analyticsCompletion">
+                    0%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="analytics-progress">
+
+            <div class="analytics-progress-header">
+
+                <span>
+                    Overall Task Completion
+                </span>
+
+                <strong id="analyticsProgressText">
+                    0%
+                </strong>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    id="analyticsProgressFill"
+                    class="progress-fill"
+                    style="width: 0%;"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         LEADERBOARD
+    ====================================================== -->
+
+   <!-- STUDY LEADERBOARD -->
+<section id="leaderboardSection" class="card leaderboard-section">
+
+    <div class="section-header">
+        <div>
+            <h2>🏆 Study Leaderboard</h2>
+            <p>Compare your XP with other study profiles.</p>
+        </div>
+    </div>
+
+    <div class="leaderboard-intro">
+        <h3>Keep learning. Climb the leaderboard.</h3>
+        <p>Earn XP through your study activities and work your way up.</p>
+    </div>
+
+    <div class="leaderboard-your-stats">
+
+        <div class="leaderboard-stat-card">
+            <span>⭐ Your Experience</span>
+            <strong id="leaderboardXP">0</strong>
+        </div>
+
+        <div class="leaderboard-stat-card">
+            <span>🎓 Your Level</span>
+            <strong id="leaderboardLevel">1</strong>
+        </div>
+
+    </div>
+
+    <div class="leaderboard-list-wrapper">
+        <div class="leaderboard-list-heading">
+            <h3>Top Study Profiles</h3>
+            <span>XP rankings</span>
+        </div>
+
+        <div id="leaderboardList" class="leaderboard-list">
+            <div class="empty-state">
+                No leaderboard data yet.
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- QUICK ACTIONS -->
+<section id="quickActionsSection" class="card quick-actions-section">
+
+    <div class="section-header">
+        <div>
+            <h2>⚡ Quick Actions</h2>
+            <p>Jump straight into your favourite study tools.</p>
+        </div>
+    </div>
+
+    <div class="quick-actions-intro">
+        <h3>What would you like to do?</h3>
+        <p>Access your StudySpace tools with one click.</p>
+    </div>
+
+    <div class="quick-actions">
+
+        <button type="button" onclick="focusMaterial()">
+            <span>📄</span>
+            <span>Study Material</span>
+        </button>
+
+        <button type="button" onclick="focusPlanner()">
+            <span>📅</span>
+            <span>Study Planner</span>
+        </button>
+
+        <button type="button" onclick="focusTasks()">
+            <span>✅</span>
+            <span>My Tasks</span>
+        </button>
+
+        <button type="button" onclick="focusFlashcards()">
+            <span>🧠</span>
+            <span>Flashcards</span>
+        </button>
+
+        <button type="button" onclick="focusQuiz()">
+            <span>🎯</span>
+            <span>Quiz</span>
+        </button>
+
+        <button type="button" onclick="focusTimer()">
+            <span>⏱️</span>
+            <span>Study Timer</span>
+        </button>
+
+        <button type="button" onclick="focusProfile()">
+            <span>👤</span>
+            <span>My Profile</span>
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- =====================================================
+         STUDY PLANNER
+    ====================================================== -->
+
+    
+<section id="plannerSection" class="card planner-section">
+
+    <div class="section-header">
+        <div>
+            <h2>📅 Study Planner</h2>
+            <p>Build a personalized roadmap to achieve your study goals.</p>
+        </div>
+        <div class="planner-header-icon">📚</div>
+    </div>
+
+    <div class="planner-intro">
+        <h3>Plan smarter. Study better.</h3>
+        <p>Enter your exam details and let StudySpace organize your preparation.</p>
+    </div>
+
+    <div class="planner-form-wrapper">
+
+        <div class="form-grid planner-form-grid">
+
+            <div class="planner-field">
+                <label for="examName">Exam name</label>
+                <input
+                    type="text"
+                    id="examName"
+                    placeholder="e.g. Semester Examination"
+                >
+            </div>
+
+            <div class="planner-field">
+                <label for="examDate">Exam date</label>
+                <input
+                    type="date"
+                    id="examDate"
+                >
+            </div>
+
+            <div class="planner-field">
+                <label for="subjects">Subjects</label>
+                <input
+                    type="text"
+                    id="subjects"
+                    placeholder="e.g. DBMS, Python, Mathematics"
+                >
+                <small>Separate subjects using commas.</small>
+            </div>
+
+            <div class="planner-field">
+                <label for="dailyHours">Daily study hours</label>
+                <input
+                    type="number"
+                    id="dailyHours"
+                    placeholder="e.g. 4"
+                    min="0.5"
+                    step="0.5"
+                >
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="planner-create-button"
+            onclick="createStudyPlan()"
+        >
+            ✨ Create My Study Plan
+        </button>
+
+    </div>
+
+    <div
+        id="studyPlanResult"
+        class="study-plan-result"
+    ></div>
+
+</section>
+
+
+    <!-- =====================================================
+         RECENT STUDY PLANS
+    ====================================================== -->
+
+    <section id="recentPlansSection" class="card recent-plans-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>📚 Recent Study Plans</h2>
+
+                <p>
+                    Your saved study plans.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="recentStudyPlans"
+            class="recent-study-plans"
+        >
+
+            <div class="empty-state">
+                No study plans yet.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TO-DO
+    ====================================================== -->
+
+    
+<!-- MY TASKS -->
+<section id="tasksSection" class="card tasks-section">
+
+    <div class="section-header">
+        <div>
+            <h2>✅ My Study Tasks</h2>
+            <p>Organize your daily goals and stay on track.</p>
+        </div>
+
+        <div class="task-progress-badge">
+            <span>Completion</span>
+            <strong id="taskProgress">0%</strong>
+        </div>
+    </div>
+
+    <div class="task-intro">
+        <h3>Make every study session count.</h3>
+        <p>Break your study goals into manageable tasks and track your progress.</p>
+    </div>
+
+    <div class="task-form-wrapper">
+
+        <h3>➕ Add a New Task</h3>
+
+        <div class="task-form">
+
+            <div class="task-field">
+                <label for="taskInput">Task description</label>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="e.g. Complete DBMS chapter 2"
+                >
+            </div>
+
+            <div class="task-field">
+                <label for="taskDate">Due date</label>
+                <input
+                    type="date"
+                    id="taskDate"
+                >
+            </div>
+
+            <button
+                type="button"
+                onclick="addStudyTask()"
+            >
+                ➕ Add Task
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="task-list-heading">
+        <div>
+            <h3>Your Task List</h3>
+            <p>Keep track of what needs to get done.</p>
+        </div>
+    </div>
+
+    <div id="studyTasks" class="study-tasks">
+
+        <div class="empty-state">
+            No study tasks yet.
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+    <!-- =====================================================
+         STUDY MATERIAL
+    ====================================================== -->
+
+    
+<!-- STUDY MATERIAL -->
+<section id="materialSection" class="card material-section">
+
+    <div class="section-header">
+        <div>
+            <h2>📄 Study Material</h2>
+            <p>Upload, organize and learn from your study resources.</p>
+        </div>
+        <div class="material-header-icon">📚</div>
+    </div>
+
+    <div class="material-intro">
+        <h3>Your learning materials, all in one place.</h3>
+        <p>Upload your notes or textbooks and use AI-powered tools to understand them better.</p>
+    </div>
+
+    <div class="material-upload-panel">
+        <div class="material-upload-icon">☁️</div>
+        <h3>Upload your study material</h3>
+        <p>Choose a TXT or PDF file to get started.</p>
+
+        <input
+            type="file"
+            id="materialFile"
+            accept=".txt,.pdf"
+        >
+
+        <button
+            type="button"
+            class="material-primary-button"
+            onclick="uploadMaterial()"
+        >
+            📤 Upload Material
+        </button>
+    </div>
+
+    <div id="materialStatus" class="material-status"></div>
+
+    <div id="materialContent" class="material-content"></div>
+
+    <div class="material-tools-heading">
+        <h3>Study tools</h3>
+        <p>Turn your uploaded material into useful study resources.</p>
+    </div>
+
+    <div class="material-summary-section">
+
+        <div class="material-tool-card">
+            <div class="material-tool-icon">📝</div>
+            <h3>Summarize Material</h3>
+            <p>Get a concise summary of your uploaded study material.</p>
+
+            <button type="button" onclick="summarizeMaterial()">
+                Summarize Material
+            </button>
+
+            <div id="materialSummary" class="material-summary"></div>
+        </div>
+
+        
+<div class="material-tool-card study-notes-generator">
+
+    <div class="notes-generator-heading">
+        <div class="material-tool-icon">📚</div>
+        <div>
+            <h3>Generate Study Notes</h3>
+            <p>Create organized, exam-focused notes from your uploaded material.</p>
+        </div>
+    </div>
+
+    <div class="notes-generator-benefits">
+        <div>✓ Structured topic-wise notes</div>
+        <div>✓ Important concepts and key points</div>
+        <div>✓ Exam preparation friendly</div>
+    </div>
+
+    <button
+        type="button"
+        class="notes-generate-button"
+        onclick="generateStudyNotes()"
+    >
+        ✨ Generate My Study Notes
+    </button>
+
+    <button
+        type="button"
+        class="material-secondary-button notes-download-button"
+        onclick="downloadStudyNotes()"
+    >
+        📥 Download Notes as PDF
+    </button>
+
+    <div id="studyNotes" class="material-summary"></div>
+
+</div>
+
+    
+<div class="study-notes-history-section">
+
+    <div class="notes-history-header">
+        <div>
+            <h3>📚 Your Study Notes Library</h3>
+            <p>Access, edit and manage your previously generated notes.</p>
+        </div>
+    </div>
+
+    <div class="study-notes-search">
+        <input
+            type="text"
+            id="studyNotesSearch"
+            placeholder="🔍 Search notes by title or topic..."
+            oninput="searchStudyNotes()"
+        >
+    </div>
+
+    <button
+        type="button"
+        class="notes-history-button"
+        onclick="loadStudyNotesHistory()"
+    >
+        🔄 Load Notes History
+    </button>
+
+    <div id="studyNotesHistory" class="study-notes-history-list"></div>
+
+</div>
+
+
+</section>
+
+
+<!-- ASK ABOUT MATERIAL -->
+<section id="askMaterialSection" class="card ask-material-section">
+
+    <div class="section-header">
+        <div>
+            <h2>❓ Ask About Material</h2>
+            <p>Get answers to questions based on your uploaded material.</p>
+        </div>
+        <div class="material-header-icon">🤖</div>
+    </div>
+
+    <div class="ask-material-intro">
+        <h3>What would you like to understand?</h3>
+        <p>Ask a question and let StudySpace help you learn.</p>
+    </div>
+
+    <div class="ask-material-input-area">
+        <label for="materialQuestion">Your question</label>
+
+        <textarea
+            id="materialQuestion"
+            placeholder="For example: Explain the main concepts in this chapter..."
+        ></textarea>
+
+        <button type="button" onclick="askMaterialQuestion()">
+            🤖 Ask AI
+        </button>
+    </div>
+
+    <div id="materialAnswer" class="answer-box"></div>
+
+</section>
+
+
+<!-- MATERIAL QUIZ -->
+<section id="materialQuizSection" class="card material-quiz-section">
+
+    <div class="section-header">
+        <div>
+            <h2>🎯 Material Quiz</h2>
+            <p>Test your understanding with questions from your uploaded material.</p>
+        </div>
+        <div class="material-header-icon">🏆</div>
+    </div>
+
+    <div class="material-quiz-intro">
+        <div class="material-quiz-icon">🧠</div>
+        <h3>Test what you've learned</h3>
+        <p>Generate a 10-question quiz based on your study material and challenge yourself.</p>
+
+        <button type="button" onclick="generateMaterialQuiz()">
+            🎯 Generate 10-Question Quiz
+        </button>
+    </div>
+
+    <div id="materialQuiz" class="quiz-container"></div>
+
+</section>
+
+
+    <!-- =====================================================
+         FLASHCARDS
+    ====================================================== -->
+
+    
+<section id="flashcardsSection" class="card flashcards-section">
+
+    <div class="section-header">
+        <div>
+            <h2>🧠 Flashcards</h2>
+            <p>Learn smarter with interactive question-and-answer cards.</p>
+        </div>
+    </div>
+
+    <div class="flashcards-intro">
+        <div>
+            <span class="flashcards-eyebrow">ACTIVE RECALL</span>
+            <h3>Test your knowledge. Strengthen your memory.</h3>
+            <p>Generate flashcards and revise important concepts through active learning.</p>
+        </div>
+        <div class="flashcards-intro-icon">🧠</div>
+    </div>
+
+    <div class="flashcards-generator-panel">
+        <div class="flashcards-generator-icon">✦</div>
+        <div class="flashcards-generator-content">
+            <h3>Ready to revise?</h3>
+            <p>Let StudySpace create interactive flashcards for your study session.</p>
+        </div>
+
+        <button
+            type="button"
+            class="flashcards-generate-button"
+            onclick="generateFlashcards()"
+        >
+            ✨ Generate Flashcards
+        </button>
+    </div>
+
+    <div id="flashcardsContainer" class="flashcards-container"></div>
+
+</section>
+
+    <!-- =====================================================
+         ASK AI
+    ====================================================== -->
+
+    
+<section id="askAISection" class="card ask-ai-section">
+
+    <div class="section-header">
+        <div>
+            <h2>🤖 Ask AI</h2>
+            <p>Your personal AI assistant for learning, explanations and problem-solving.</p>
+        </div>
+    </div>
+
+    <div class="ask-ai-intro">
+        <div class="ask-ai-avatar">✦</div>
+        <h3>What would you like to learn today?</h3>
+        <p>Ask questions, understand difficult concepts, or get help with your studies.</p>
+    </div>
+
+    <div class="ask-ai-chat-area">
+
+        <div class="ask-ai-chat-label">
+            <span class="ask-ai-status-dot"></span>
+            AI Assistant
+        </div>
+
+        <div id="answer" class="answer-box"></div>
+
+    </div>
+
+    <div class="ask-ai-input-area">
+
+        <label for="questionInput">Your question</label>
+
+        <textarea
+            id="questionInput"
+            placeholder="Ask anything... For example, explain database normalization with an example."
+            rows="4"
+        ></textarea>
+
+        <div class="ask-ai-input-footer">
+            <span>StudySpace AI Assistant</span>
+
+            <button type="button" onclick="askAI()">
+                ✨ Ask AI
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- =====================================================
+         GENERAL QUIZ
+    ====================================================== -->
+
+    
+
+    <!-- =====================================================
+         STUDY CHAT
+    ====================================================== -->
+
+    
+<section id="studyChatSection" class="card chat-section">
+
+    <div class="section-header">
+        <div>
+            <h2>💬 Study Chat</h2>
+            <p>Your personal AI study companion.</p>
+        </div>
+    </div>
+
+    <div class="study-chat-intro">
+        <div class="study-chat-icon">💬</div>
+        <div>
+            <h3>Let's study together.</h3>
+            <p>Ask questions, explore concepts, and get help with your learning.</p>
+        </div>
+    </div>
+
+    <div class="study-chat-panel">
+
+        <div class="study-chat-panel-header">
+            <div class="study-chat-avatar">🤖</div>
+            <div>
+                <h3>StudySpace Assistant</h3>
+                <p><span class="chat-online-dot"></span> Ready to help you learn</p>
+            </div>
+        </div>
+
+        <div
+            id="chatMessages"
+            class="chat-messages"
+        ></div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask your study question..."
+            >
+
+            <button
+                type="button"
+                onclick="sendChatMessage()"
+            >
+                Send ➤
+            </button>
+
+        </div>
+
+        <p class="study-chat-hint">
+            Tip: Ask clear questions to get better explanations.
+        </p>
+
+    </div>
+
+</section>
+<script src="/static/script.js"></script>
+
+</body>
+</html>

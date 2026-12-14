@@ -1,0 +1,30 @@
+venv/
+.env
+__pycache__/
+# Python virtual environments
+.venv/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env.*
+!.env.example
+
+# Python cache files
+*.pyc
+
+# Uploaded files
+uploads/
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Generated study notes
+backend/*.pdf
