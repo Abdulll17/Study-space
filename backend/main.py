@@ -1,6 +1,8 @@
 import os
 import json
 import sqlite3
+import psycopg
+from psycopg.rows import dict_row
 import hashlib
 import secrets
 from io import BytesIO
@@ -31,7 +33,8 @@ DB_PATH = os.path.join(BASE_DIR, "study_assistant.db")
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+USE_POSTGRES = os.getenv("USE_POSTGRES", "false").lower() == "true"
 client = None
 
 if OPENAI_API_KEY:
@@ -60,13 +63,60 @@ app.add_middleware(
 # DATABASE
 # ============================================================
 
+class PostgresConnection:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, query, parameters=None):
+        # Convert SQLite placeholders to PostgreSQL placeholders
+        query = query.replace("?", "%s")
+
+        if parameters is None:
+            return self.connection.execute(query)
+
+        return self.connection.execute(query, parameters)
+
+    def __getattr__(self, name):
+        return getattr(self.connection, name)
+
+
+def get_postgres_connection():
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL is not configured")
+
+    connection = psycopg.connect(
+        DATABASE_URL,
+        row_factory=dict_row
+    )
+
+    return PostgresConnection(connection)
+
+
 def get_connection():
+    if USE_POSTGRES:
+        return get_postgres_connection()
+
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
     return connection
 
 
 def column_exists(connection, table_name, column_name):
+
+    if USE_POSTGRES:
+        result = connection.execute(
+            """
+            SELECT 1
+            FROM information_schema.columns
+            WHERE table_schema = current_schema()
+            AND table_name = %s
+            AND column_name = %s
+            """,
+            (table_name, column_name)
+        ).fetchone()
+
+        return result is not None
+
     columns = connection.execute(
         f"PRAGMA table_info({table_name})"
     ).fetchall()
@@ -82,28 +132,35 @@ def ensure_column(connection, table_name, column_name, column_definition):
 
 
 def initialize_database():
-    connection = get_connection()
+    connection = (
+        get_postgres_connection()
+        if USE_POSTGRES
+        else get_connection()
+    )
 
-    # --------------------------------------------------------
+    id_column = (
+        "SERIAL PRIMARY KEY"
+        if USE_POSTGRES
+        else "INTEGER PRIMARY KEY AUTOINCREMENT"
+    )
+
+    placeholder = "%s" if USE_POSTGRES else "?"
+
     # USERS
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             username TEXT UNIQUE NOT NULL,
             password_hash TEXT,
             password_salt TEXT,
             created_at TEXT NOT NULL
         )
     """)
-        # --------------------------------------------------------
-    # STUDY NOTES HISTORY
-    # --------------------------------------------------------
 
-    connection.execute("""
+    # STUDY NOTES HISTORY
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS study_notes_history (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER NOT NULL,
             title TEXT NOT NULL,
             notes TEXT NOT NULL,
@@ -112,24 +169,10 @@ def initialize_database():
         )
     """)
 
-    ensure_column(
-        connection,
-        "users",
-        "password_hash",
-        "TEXT"
-    )
+    ensure_column(connection, "users", "password_hash", "TEXT")
+    ensure_column(connection, "users", "password_salt", "TEXT")
 
-    ensure_column(
-        connection,
-        "users",
-        "password_salt",
-        "TEXT"
-    )
-
-    # --------------------------------------------------------
     # AUTH TOKENS
-    # --------------------------------------------------------
-
     connection.execute("""
         CREATE TABLE IF NOT EXISTS auth_tokens (
             token TEXT PRIMARY KEY,
@@ -138,13 +181,10 @@ def initialize_database():
         )
     """)
 
-    # --------------------------------------------------------
     # PROGRESS
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS progress (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER,
             questions_asked INTEGER DEFAULT 0,
             quizzes_completed INTEGER DEFAULT 0,
@@ -156,13 +196,10 @@ def initialize_database():
 
     ensure_column(connection, "progress", "user_id", "INTEGER")
 
-    # --------------------------------------------------------
     # STUDY PLANS
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS study_plans (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER,
             exam_name TEXT NOT NULL,
             exam_date TEXT NOT NULL,
@@ -175,13 +212,10 @@ def initialize_database():
 
     ensure_column(connection, "study_plans", "user_id", "INTEGER")
 
-    # --------------------------------------------------------
     # STUDY TASKS
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS study_tasks (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER,
             task TEXT NOT NULL,
             task_date TEXT NOT NULL,
@@ -192,13 +226,10 @@ def initialize_database():
 
     ensure_column(connection, "study_tasks", "user_id", "INTEGER")
 
-    # --------------------------------------------------------
     # STUDY SESSIONS
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS study_sessions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER,
             session_date TEXT NOT NULL,
             duration_minutes INTEGER NOT NULL,
@@ -209,13 +240,10 @@ def initialize_database():
 
     ensure_column(connection, "study_sessions", "user_id", "INTEGER")
 
-    # --------------------------------------------------------
     # STUDY ACTIVITY
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS study_activity (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER,
             activity_date TEXT NOT NULL
         )
@@ -223,13 +251,10 @@ def initialize_database():
 
     ensure_column(connection, "study_activity", "user_id", "INTEGER")
 
-    # --------------------------------------------------------
     # XP HISTORY
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS xp_history (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER NOT NULL,
             amount INTEGER NOT NULL,
             reason TEXT DEFAULT '',
@@ -238,13 +263,10 @@ def initialize_database():
         )
     """)
 
-    # --------------------------------------------------------
     # STUDY MATERIAL
-    # --------------------------------------------------------
-
-    connection.execute("""
+    connection.execute(f"""
         CREATE TABLE IF NOT EXISTS study_material (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_column},
             user_id INTEGER UNIQUE NOT NULL,
             filename TEXT NOT NULL,
             content TEXT NOT NULL,
@@ -252,13 +274,7 @@ def initialize_database():
         )
     """)
 
-    # --------------------------------------------------------
     # LEGACY DATA
-    # --------------------------------------------------------
-
-    # Existing prototype data may not have a user_id.
-    # Assign it to the first existing user so it is not lost.
-
     first_user = connection.execute(
         "SELECT id FROM users ORDER BY id LIMIT 1"
     ).fetchone()
@@ -267,27 +283,27 @@ def initialize_database():
         first_user_id = first_user["id"]
 
         connection.execute(
-            "UPDATE progress SET user_id = ? WHERE user_id IS NULL",
+            f"UPDATE progress SET user_id = {placeholder} WHERE user_id IS NULL",
             (first_user_id,)
         )
 
         connection.execute(
-            "UPDATE study_plans SET user_id = ? WHERE user_id IS NULL",
+            f"UPDATE study_plans SET user_id = {placeholder} WHERE user_id IS NULL",
             (first_user_id,)
         )
 
         connection.execute(
-            "UPDATE study_tasks SET user_id = ? WHERE user_id IS NULL",
+            f"UPDATE study_tasks SET user_id = {placeholder} WHERE user_id IS NULL",
             (first_user_id,)
         )
 
         connection.execute(
-            "UPDATE study_sessions SET user_id = ? WHERE user_id IS NULL",
+            f"UPDATE study_sessions SET user_id = {placeholder} WHERE user_id IS NULL",
             (first_user_id,)
         )
 
         connection.execute(
-            "UPDATE study_activity SET user_id = ? WHERE user_id IS NULL",
+            f"UPDATE study_activity SET user_id = {placeholder} WHERE user_id IS NULL",
             (first_user_id,)
         )
 
@@ -296,6 +312,7 @@ def initialize_database():
 
 
 initialize_database()
+
 
 
 # ============================================================
@@ -1276,6 +1293,7 @@ def create_user(request: UserCreate):
             created_at
         )
         VALUES (?, ?, ?, ?)
+        RETURNING id
         """,
         (
             username,
@@ -1285,8 +1303,7 @@ def create_user(request: UserCreate):
         )
     )
 
-    user_id = cursor.lastrowid
-
+    user_id = cursor.fetchone()["id"]
     connection.execute(
         """
         INSERT INTO progress
@@ -2874,6 +2891,7 @@ def create_task(
             created_at
         )
         VALUES (?, ?, ?, 0, ?)
+        RETURNING id
         """,
         (
             user["id"],
@@ -2883,8 +2901,7 @@ def create_task(
         )
     )
 
-    task_id = cursor.lastrowid
-
+    task_id = cursor.fetchone()["id"]
     connection.commit()
 
     row = connection.execute(
